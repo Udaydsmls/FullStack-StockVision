@@ -3,12 +3,23 @@
 MODELS = {}
 
 
-def register(name, description, backend="keras", build=None, fit=None, predict_next=None):
+def register(
+    name,
+    description,
+    backend="keras",
+    build=None,
+    fit=None,
+    predict_next=None,
+    hyperparams=(),
+    family="",
+):
     """Add one architecture to the registry.
 
-    Keras models pass ``build(window, num_features)`` and are exported to ONNX.
-    Classical models (Prophet, AutoARIMA) pass ``fit(df)`` and
-    ``predict_next(fitted, df)`` instead, and are pickled with joblib.
+    Keras models pass ``build(window, num_features, **hyperparams)`` and are
+    exported to ONNX. Classical models (Prophet, AutoARIMA) pass ``fit(df)``
+    and ``predict_next(fitted, df)`` instead, and are pickled with joblib.
+    ``hyperparams`` is a tuple of ``hyperparams.Param`` specs whose defaults
+    match the architecture's original fixed values.
     """
     if name in MODELS:
         raise ValueError(f"Model already registered: {name}")
@@ -19,6 +30,8 @@ def register(name, description, backend="keras", build=None, fit=None, predict_n
         "build": build,
         "fit": fit,
         "predict_next": predict_next,
+        "hyperparams": tuple(hyperparams),
+        "family": family or ("Neural network" if backend == "keras" else "Statistical"),
     }
 
 

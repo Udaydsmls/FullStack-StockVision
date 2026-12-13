@@ -6,7 +6,16 @@ to ONNX and is only served by the FastAPI backend.
 
 import pandas as pd
 
+from .hyperparams import Int
 from .registry import register
+
+# Used by the DEV lab's intraday adapter (stockvision/lab/classical.py).
+HYPERPARAMS = (
+    Int("season_length", "Season length (bars)", 1, 1, 400, help="1 = no seasonality; e.g. 78 = one session of 5m bars."),
+    Int("max_p", "Max AR order (p)", 5, 1, 8),
+    Int("max_q", "Max MA order (q)", 5, 1, 8),
+    Int("history_bars", "Bars to fit on", 2000, 200, 8000, step=100),
+)
 
 
 def _to_statsforecast_frame(df):
@@ -38,4 +47,5 @@ register(
     backend="statsforecast",
     fit=fit,
     predict_next=predict_next,
+    hyperparams=HYPERPARAMS,
 )

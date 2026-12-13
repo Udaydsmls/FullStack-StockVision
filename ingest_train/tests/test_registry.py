@@ -3,9 +3,10 @@ import pytest
 from stockvision.models import available_models, get_model
 
 
-def test_all_nine_architectures_are_registered():
+def test_all_architectures_are_registered():
     expected = {
         "lstm", "bilstm", "gru", "cnn_lstm", "transformer", "tcn", "linear",
+        "attn_lstm", "patchtst",
         "prophet", "autoarima",
     }
     assert expected == set(available_models())

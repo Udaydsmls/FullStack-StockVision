@@ -4,16 +4,16 @@ from .registry import register
 
 
 def build(window, num_features):
-    import tensorflow as tf
+    import keras
 
-    return tf.keras.Sequential(
+    return keras.Sequential(
         [
-            tf.keras.layers.Input(shape=(window, num_features), name="input"),
-            tf.keras.layers.Flatten(),
-            tf.keras.layers.Dense(1, name="output"),
+            keras.layers.Input(shape=(window, num_features), name="input"),
+            keras.layers.Flatten(),
+            keras.layers.Dense(1, name="output"),
         ],
         name="linear",
     )
 
 
-register("linear", "Flattened linear baseline.", build=build)
+register("linear", "Flattened linear baseline.", build=build, family="Baseline")
