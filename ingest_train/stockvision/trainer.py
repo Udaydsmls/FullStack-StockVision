@@ -195,6 +195,9 @@ def _export_onnx(network, path, window, num_features):
 
     # None as the batch dimension lets Triton batch requests together.
     signature = (tf.TensorSpec((None, window, num_features), tf.float32, name="input"),)
+    # Keras 3 models lack `output_names`, which tf2onnx.from_keras relies on.
+    if not getattr(network, "output_names", None):
+        network.output_names = ["output"]
     tf2onnx.convert.from_keras(network, input_signature=signature, output_path=str(path), opset=15)
 
 

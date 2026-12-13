@@ -39,9 +39,13 @@ dependencies = [
     "statsforecast>=1.7.0",
     "locust>=2.24.0",
     "feast>=0.38.0",
+    "optuna>=3.6",
 ]
 
 [project.optional-dependencies]
+# GPU training in the DEV lab. For CUDA wheels install with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+gpu = ["torch>=2.3"]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",

@@ -42,7 +42,6 @@ cpp_server/cmake-build-*/
 .DS_Store
 Thumbs.db
 *.swp
-.claude/
 
 # Logs
 *.log
